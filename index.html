@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>Polymarket Opportunity Scanner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Polymarket Scanner home">
+          <span class="brand-mark">P</span>
+          <span>EDGE<span class="brand-muted">SCANNER</span></span>
+        </a>
+
+        <nav class="nav">
+          <a class="nav-item active" href="#markets"><span class="nav-icon">◫</span> Markets</a>
+          <a class="nav-item" href="#watchlist"><span class="nav-icon">☆</span> Watchlist <span id="watchlistCount" class="nav-count">0</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="status-card">
+            <span class="status-dot"></span>
+            <div><strong>Market feed</strong><span id="feedStatus">Connecting</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">POLYMARKET / LIVE ANALYSIS</p>
+            <h1>Opportunity Scanner</h1>
+          </div>
+          <button id="refreshButton" class="icon-button" title="Refresh markets" aria-label="Refresh markets">↻</button>
+        </header>
+
+        <section class="summary-grid" aria-label="Market summary">
+          <article class="metric-card"><span>Tracked markets</span><strong id="trackedCount">—</strong><small id="trackedNote">Loading live data</small></article>
+          <article class="metric-card"><span>Avg. liquidity</span><strong id="liquidityAvg">—</strong><small>Across active markets</small></article>
+          <article class="metric-card accent"><span>Top edge signal</span><strong id="topEdge">—</strong><small id="topEdgeLabel">Waiting for results</small></article>
+          <article class="metric-card"><span>24h volume</span><strong id="volume24h">—</strong><small>Estimated market volume</small></article>
+        </section>
+
+        <section id="markets" class="market-panel">
+          <div class="panel-toolbar">
+            <div class="tabs" role="tablist" aria-label="Market view">
+              <button class="tab active" data-filter="all">All markets</button>
+              <button class="tab" data-filter="highEdge">High edge</button>
+              <button class="tab" data-filter="liquid">High liquidity</button>
+              <button class="tab" data-filter="watchlist">Watchlist</button>
+            </div>
+            <label class="search-box">
+              <span>⌕</span>
+              <input id="searchInput" type="search" placeholder="Search markets" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Market</th><th>YES</th><th>NO</th><th>Spread</th><th>Edge signal</th><th>Liquidity</th><th>24h volume</th><th></th></tr>
+              </thead>
+              <tbody id="marketRows"><tr><td colspan="8" class="loading">Loading public market data…</td></tr></tbody>
+            </table>
+          </div>
+
+          <footer class="panel-footer">
+            <span id="resultCount">0 markets</span>
+            <span>Prices update on refresh · Data from public Polymarket API</span>
+          </footer>
+        </section>
+
+        <div class="disclaimer"><strong>Analysis tool only.</strong> Signals are observational estimates, not advice or guarantees. Prediction markets involve risk and may be restricted where you live.</div>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
